@@ -19,7 +19,7 @@ The project is being developed as a practical learning experience in **Applied A
 | Technology | Purpose |
 |---|---|
 | Python | Main programming language |
-| Flask | Backend API framework |
+| FastAPI | Backend framework |
 | LangChain | LLM application development |
 | LangChain OpenAI | Integration with OpenAI models |
 | python-dotenv | Environment variable management |
@@ -150,8 +150,8 @@ The exact endpoints will depend on the routes implemented in the application.
 
 ## 🧠 Planned Features
 
-### Phase 1: Flask API
-- Create the Flask application.
+### Phase 1: FastAPI
+- Create the FastAPI application.
 - Implement API routes.
 - Handle JSON requests and responses.
 - Validate incoming requests.
