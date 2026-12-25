@@ -1,11 +1,13 @@
-from app import create_app
+from fastapi import FASTAPI 
 
-app = create_app()
+app = FASTAPI(
+    title="ECMS AI Assistant",
+    description="AI-powered assistant for Engineering College Management System",
+    version="1.0.0",
+)
 
-if __name__ == "__main__": 
-
-    app.run(
-            host="127.0.0.1",
-            port=5000,
-            debug=app.config["DEBUG"]
-            )
+@app.get('/')
+async def bootstrap():
+    return {
+        "message": "ECMS AI Assistant initialized!"
+    }
