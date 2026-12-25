@@ -1,71 +1,97 @@
-# 🎓 AI College Assistant
+<h1 align="center">AI College Assistant 🎓</h1>
 
-An AI-powered College Assistant built with **Python, Flask, and LangChain**. This project aims to answer college-related questions, retrieve information from college documents using Retrieval-Augmented Generation (RAG), and explore the development of intelligent chatbots and AI applications.
+<p align="center">
+  An AI-powered college assistant built with Python, FastAPI, LangChain, and RAG.
+</p>
 
-The project is being developed as a practical learning experience in **Applied AI Engineering and Backend Development**.
+<p align="center">
+  <img alt="Status" src="https://img.shields.io/badge/status-in%20development-orange" />
+  <img alt="Python" src="https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white" />
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" />
+  <img alt="LangChain" src="https://img.shields.io/badge/LangChain-1C3C3C?logo=langchain&logoColor=white" />
+  <img alt="OpenAI" src="https://img.shields.io/badge/OpenAI-412991?logo=openai&logoColor=white" />
+  <img alt="FAISS" src="https://img.shields.io/badge/FAISS-0467DF?logo=meta&logoColor=white" />
+  <img alt="Pytest" src="https://img.shields.io/badge/Pytest-0A9EDC?logo=pytest&logoColor=white" />
+</p>
 
-## 🎯 Project Goals
+---
 
-- Build a REST API using Flask.
-- Integrate Large Language Models (LLMs) using LangChain.
-- Develop an AI chatbot that answers college-related questions.
-- Implement Retrieval-Augmented Generation (RAG) to answer questions using college documents.
-- Learn document processing, text embeddings, and vector search.
-- Practice API development, error handling, and automated testing.
-- Explore integration between Python AI services and NestJS backends.
+<!-- Uncomment and update path once you have a demo image or screenshot
+<p align="center">
+  <img src="./docs/images/AI-College-Assistant-Demo.png" alt="AI College Assistant demo" width="100%" />
+</p>
 
-## 🛠️ Technologies
+---
+-->
 
-| Technology | Purpose |
-|---|---|
-| Python | Main programming language |
-| FastAPI | Backend framework |
-| LangChain | LLM application development |
-| LangChain OpenAI | Integration with OpenAI models |
-| python-dotenv | Environment variable management |
-| Requests | HTTP communication with other services |
-| Pytest | Automated testing |
-| PyPDF | PDF document processing for RAG |
-| FAISS | Vector similarity search for document retrieval |
+## Overview
+
+This application is an intelligent chatbot designed to answer college-related questions by retrieving context from official college documents using Retrieval-Augmented Generation (RAG). Developed as a practical learning project in **Applied AI Engineering and Backend Development**, it explores REST API design, LLM orchestration, vector similarity search, and integration between Python AI services and NestJS backends.
+
+## Features and Status
+
+✅ Done &nbsp;·&nbsp; 🚧 In progress &nbsp;·&nbsp; 📋 Planned
+
+| Feature | Status |
+| --- | :---: |
+| FastAPI application setup and API routes | 🚧 |
+| JSON request validation and error handling | 🚧 |
+| LLM integration with LangChain and OpenAI | 📋 |
+| Prompt templates and response generation | 📋 |
+| PDF document loading and text processing (PyPDF) | 📋 |
+| Embeddings and vector similarity search (FAISS) | 📋 |
+| Retrieval-Augmented Generation (RAG) pipeline | 📋 |
+| Automated testing with Pytest | 📋 |
+| Integration with NestJS backend services | 📋 |
+
+## Tech Stack
+
+| Layer | Technology | Purpose |
+| --- | --- | --- |
+| **Backend & API** | Python | Main programming language |
+| | FastAPI | High-performance REST API framework |
+| | Requests | HTTP communication with other services |
+| **AI & RAG** | LangChain | LLM application framework and orchestration |
+| | LangChain OpenAI | Integration with OpenAI models |
+| | PyPDF | PDF document processing for RAG |
+| | FAISS | Vector similarity search for document retrieval |
+| **Configuration** | python-dotenv | Environment variable management |
+| **Testing** | Pytest | Automated API and unit testing |
+| **Tools** | Git and GitHub | Version control |
+| | Visual Studio Code | Development environment |
 
 *Some technologies will be introduced as the project progresses.*
 
-## 📁 Project Structure
+## Architecture
 
-```text
-AI-College-Assistant/
-│
-├── .venv/                    # Python virtual environment
-├── .vscode/                  # VS Code workspace settings
-│
-├── app/                      # Main application package
-│   ├── __init__.py            # Flask application initialization
-│   ├── routes.py              # API endpoints
-│   │
-│   └── services/
-│       ├── __init__.py
-│       └── ai_service.py      # AI-related business logic
-│
-├── documents/                # College documents for RAG
-│
-├── tests/                    # Automated tests
-│   └── test_routes.py
-│
-├── .env                      # Local environment variables
-├── .env.example              # Example environment configuration
-├── .gitignore                # Files excluded from Git
-├── requirements.txt          # Python dependencies
-├── run.py                    # Application entry point
-└── README.md                 # Project documentation
+The application follows a modular AI service architecture powered by RAG.
+
+```mermaid
+flowchart LR
+    Client["Client / NestJS Backend"] -- "REST (JSON query)" --> API
+
+    subgraph Service["AI College Assistant (FastAPI)"]
+        API["API Routes"] --> AIService["AI Service (LangChain)"]
+        AIService --> Retriever["FAISS Vector Store"]
+    end
+
+    Docs[("College PDFs\n(documents/)")] -- "PyPDF & Embeddings" --> Retriever
+    AIService <-- "Prompt + Context" --> LLM["OpenAI LLM"]
 ```
 
-## ⚙️ Prerequisites
+1. **API Layer:** FastAPI handles incoming JSON requests, validation, error handling, and responses.
+2. **AI Service:** LangChain manages prompt templates, LLM calls, and orchestration logic.
+3. **Document Processing:** PyPDF extracts text from college documents stored in `documents/`.
+4. **Vector Store:** FAISS stores text embeddings and retrieves the most relevant context for user queries.
+5. **LLM:** OpenAI models generate accurate, context-aware answers grounded in college documents.
 
-Before running the project, install:
+## Getting Started
 
-- Python 3.11 or another version compatible with the selected dependencies.
-- Visual Studio Code (recommended).
-- Git (optional, but recommended for version control).
+### Prerequisites
+
+- Python 3.11 or later
+- Visual Studio Code (recommended)
+- Git (recommended)
 
 Check your Python installation:
 
@@ -73,24 +99,18 @@ Check your Python installation:
 python --version
 ```
 
-## 🚀 Getting Started
-
-### 1. Clone the Repository
-
-If you have already cloned this repository, skip this step.
+### 1. Clone the repository
 
 ```bash
 git clone <your-repository-url>
 cd AI-College-Assistant
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create and activate a virtual environment
 
 ```bash
 python -m venv .venv
 ```
-
-### 3. Activate the Virtual Environment
 
 **Windows PowerShell:**
 
@@ -104,37 +124,28 @@ python -m venv .venv
 .venv\Scripts\activate.bat
 ```
 
-### 4. Install Dependencies
-
-Upgrade pip:
+### 3. Install dependencies
 
 ```bash
 python -m pip install --upgrade pip
-```
-
-Install the project dependencies:
-
-```bash
 python -m pip install -r requirements.txt
 ```
 
-### 5. Configure Environment Variables
+### 4. Configure environment variables
 
-Create a `.env` file in the project root.
-
-Add your API key when you are ready to integrate an OpenAI model:
+Create a `.env` file in the project root:
 
 ```env
 OPENAI_API_KEY=your_api_key_here
 ```
 
-You do not need an API key to build and test the initial Flask endpoints.
+*You do not need an API key to build and test the initial API endpoints.*
 
-**Security:** Never commit your `.env` file or expose API keys in source code or public repositories.
+> **Security:** Never commit your `.env` file or expose API keys in source code or public repositories.
 
-### 6. Run the Application
+### 5. Run the application
 
-Once `run.py` and the Flask application have been implemented, start the development server:
+Start the development server:
 
 ```bash
 python run.py
@@ -146,21 +157,42 @@ The local API will typically be available at:
 http://127.0.0.1:5000
 ```
 
-The exact endpoints will depend on the routes implemented in the application.
+## Project Structure
 
-## 🧠 Planned Features
+```text
+AI-College-Assistant/
+├── .venv/                    # Python virtual environment
+├── .vscode/                  # VS Code workspace settings
+├── app/                      # Main application package
+│   ├── __init__.py           # Application initialization
+│   ├── routes.py             # API endpoints
+│   └── services/
+│       ├── __init__.py
+│       └── ai_service.py     # AI and RAG business logic
+├── documents/                # College documents (PDFs) for RAG
+├── tests/                    # Automated tests
+│   └── test_routes.py
+├── .env                      # Local environment variables
+├── .env.example              # Example environment configuration
+├── .gitignore                # Files excluded from Git
+├── requirements.txt          # Python dependencies
+├── run.py                    # Application entry point
+└── README.md                 # Project documentation
+```
 
-### Phase 1: FastAPI
-- Create the FastAPI application.
-- Implement API routes.
-- Handle JSON requests and responses.
-- Validate incoming requests.
-- Implement error handling.
+## Future Improvements
 
-### Phase 2: AI Integration
-- Integrate an LLM using LangChain.
-- Build prompt templates.
-- Generate answers to user questions.
-- Handle model API errors and timeouts.
+- **Phase 1 — Core API:** Finalize FastAPI routes, request validation, and structured error handling.
+- **Phase 2 — AI Integration:** Build reusable prompt templates and handle model API errors/timeouts.
+- **Phase 3 — Retrieval-Augmented Generation:** Complete PDF ingestion, chunking, embeddings, and FAISS retrieval.
+- **Phase 4 — Ecosystem Integration:** Connect the Python AI service with a NestJS backend.
+- Conversation memory for multi-turn Q&A
+- Source citations linking answers back to specific PDF pages
 
-### Phase 3: Retrieval-Augmented
+## Author
+
+**Ayush Pant**
+
+## License
+
+This project is developed for educational purposes and practical learning in applied AI engineering and backend development.
