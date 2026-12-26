@@ -1,4 +1,6 @@
-from fastapi import FASTAPI 
+from fastapi import FASTAPI
+
+from app.routes import chatbot 
 
 app = FASTAPI(
     title="ECMS AI Assistant",
@@ -6,8 +8,8 @@ app = FASTAPI(
     version="1.0.0",
 )
 
-@app.get('/')
-async def bootstrap():
-    return {
-        "message": "ECMS AI Assistant initialized!"
-    }
+app.include_router(
+    chatbot.router,
+    prefix="",
+    tags=["Chatbot"]
+)
