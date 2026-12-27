@@ -1,4 +1,6 @@
 from fastapi import FASTAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 
 from app.routes import chatbot 
 
@@ -12,4 +14,12 @@ app.include_router(
     chatbot.router,
     prefix="",
     tags=["Chatbot"]
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
